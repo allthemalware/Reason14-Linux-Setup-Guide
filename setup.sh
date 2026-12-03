@@ -194,7 +194,7 @@ PY
     [[ -n "$tmp_cfg" && -f "$tmp_cfg" ]] && rm -f "$tmp_cfg"
     trap - RETURN
     echo "Automatic import requires Flatpak Bottles (com.usebottles.bottles) or python-bottles." >&2
-    echo "In Bottles GUI, open the menu -> Import & Export -> Import Configuration, and select:" >&2
+    echo "In Bottles GUI, open the top-right menu -> Import -> Import a Bottle backup -> Configuration, and select:" >&2
     echo "  $BOTTLE_CFG" >&2
     return 1
 }

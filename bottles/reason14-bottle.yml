@@ -24,9 +24,7 @@ Inherited_Environment_Variables:
 - USER
 - WAYLAND_DISPLAY
 - XAUTHORITY
-- XDG_CONFIG_HOME
 - XDG_RUNTIME_DIR
-- XMODIFIERS
 Installed_Dependencies:
 - d3dx9
 - msls31
@@ -35,10 +33,30 @@ Installed_Dependencies:
 - courie32
 - d3dcompiler_43
 - d3dcompiler_47
-- vcredist2019
-- vcredist2022
 - mono
+- andale32
+- arialb32
+- comic32
+- georgi32
+- impact32
+- tahoma32
+- trebuc32
+- verdan32
+- webdin32
+- allfonts
+- vcredist2019
+- webview2
 - gecko
+- d3dx11
+- d3dcompiler_46
+- vcredist6sp6
+- vcredist6
+- vcredist2015
+- ie8_kb2936068
+- d3dcompiler_42
+- vcredist2022
+- dotnet40
+- dotnet48
 Language: sys
 LatencyFleX: ''
 Limit_System_Environment: true
@@ -79,7 +97,7 @@ Parameters:
     use_be_runtime: true
     use_eac_runtime: true
     use_runtime: false
-    use_steam_runtime: false
+    use_steam_runtime: true
     versioning_automatic: false
     versioning_compression: false
     versioning_exclusion_patterns: false
@@ -90,7 +108,7 @@ Parameters:
     vmtouch: false
     vmtouch_cache_cwd: false
     wayland: false
-    winebridge: false
+    winebridge: true
 Path: Reason14
 Registry_Rules: []
 Runner: ''

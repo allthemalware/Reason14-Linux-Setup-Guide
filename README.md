@@ -22,7 +22,7 @@ Setup files, launcher scripts, and bundled [ReasonableCompanion](reasonable-comp
 Arch Linux package install example:
 
 ```bash
-yay -S --needed wine-staging yabridge-wine10-git yabridgectl-wine10-git realtime-privileges
+yay -S --needed wine-staging yabridge-wine10-git yabridgectl-wine10-git realtime-privileges tk
 sudo gpasswd -a "$USER" realtime
 flatpak install flathub com.usebottles.bottles
 ```
@@ -31,23 +31,19 @@ flatpak install flathub com.usebottles.bottles
 
 ## Setup
 
+- If you prefer to set everything up manually without running any scripts, see [ZERO_SCRIPT_SETUP.md](ZERO_SCRIPT_SETUP.md).
 - Download this repository (or clone it) and download `Install Reason 14.exe` from Reason Studios.
-- Run the setup script to create the `Reason14` bottle from `bottles/reason14-bottle.yml`:
+- Create the `Reason14` bottle, run the installer, configure yabridge, and install launchers in one step:
 
 ```bash
 chmod +x setup.sh
-./setup.sh
-```
-
-- Manual alternative in Bottles GUI: open the top-right menu, pick **Import**, click **Import a Bottle backup**, choose **Configuration**, and select `bottles/reason14-bottle.yml`.
-- Run the Reason 14 installer inside the bottle:
-
-```bash
 ./setup.sh --installer ~/Downloads/Install\ Reason\ 14.exe
 ```
 
-- If you ran the installer manually through Bottles GUI ("Run Executable"), run `./setup.sh` once more afterward so it updates the prefix for host Wine and syncs yabridge.
-- Start Reason Companion with `reason-companion` to sign in and install any Rack Extensions or Optional Devices.
+- If you want to create the bottle first and run the installer separately (for example through Bottles GUI **Run Executable**), run `./setup.sh` without `--installer`, install Reason 14 into the bottle, then run `./setup.sh` once more afterward so it updates the prefix for host Wine and syncs yabridge.
+- Manual alternative for creating the bottle in Bottles GUI: open the top-right menu, pick **Import**, click **Import a Bottle backup**, choose **Configuration**, and select `bottles/reason14-bottle.yml`.
+- If Reason Companion came as a separate installer in your download, run `./setup.sh --installer /path/to/Reason\ Companion.exe` (or run it in the same bottle via Bottles GUI).
+- Start Reason Companion with `reason-companion` to sign in and install any Rack Extensions or Optional Devices (ensure `~/.local/bin` is on your `PATH`).
 - Download Reason+ sound packs cleanly from Linux with Reasonable Companion:
 
 ```bash
@@ -55,6 +51,8 @@ reasonable-companion-gui
 # or CLI:
 reasonable-companion --login -v
 ```
+
+- If you skipped wrappers (`--no-wrappers`) or `~/.local/bin` is not in `PATH`, run `python3 reasonable-companion/reasonable_companion_gui.py` or `python3 reasonable-companion/download_packs.py --login -v` directly from this folder.
 
 - In your DAW (Bitwig Studio, Reaper, etc.), add `~/.vst3` to your VST3 plug-in locations and rescan.
   - In Bitwig Studio, setting plug-in hosting mode to **Individually** keeps any single plugin crash isolated.
