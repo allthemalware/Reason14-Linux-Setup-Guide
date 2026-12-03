@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.msi
+*.zip
+*.log
+.DS_Store

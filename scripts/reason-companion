@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SELF_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd "$(dirname "$SELF_PATH")" && pwd)"
+source "$SCRIPT_DIR/find-prefix.sh"
+
+find_companion_exe() {
+    local prefix="$1"
+    local candidate
+    local fixed=(
+        "$prefix/drive_c/Program Files/Propellerhead/Reason Companion/Reason Companion.exe"
+        "$prefix/drive_c/Program Files/Propellerhead/Reason+ Companion/Reason+ Companion.exe"
+    )
+    for candidate in "${fixed[@]}"; do
+        if [[ -f "$candidate" ]]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
+
+    local user_dir sub exe_name
+    for user_dir in "$prefix/drive_c/users"/*; do
+        [[ -d "$user_dir" ]] || continue
+        for sub in "reason-companion-app" "reason-plus-companion-app"; do
+            for exe_name in "Reason Companion.exe" "Reason+ Companion.exe"; do
+                candidate="$user_dir/AppData/Local/Programs/$sub/$exe_name"
+                if [[ -f "$candidate" ]]; then
+                    printf '%s\n' "$candidate"
+                    return 0
+                fi
+            done
+        done
+    done
+    return 1
+}
+
+PREFIX="$(find_reason_prefix)" || {
+    echo "Could not find a Reason 14 prefix. Set REASON_PREFIX=/path/to/prefix and retry." >&2
+    exit 1
+}
+
+EXE="$(find_companion_exe "$PREFIX")" || {
+    echo "Could not find Reason Companion.exe inside $PREFIX." >&2
+    exit 1
+}
+
+export WINEPREFIX="$PREFIX"
+export WINEDLLOVERRIDES="${WINEDLLOVERRIDES:+$WINEDLLOVERRIDES;}powershell.exe=d"
+
+exec wine "$EXE" --disable-gpu --disable-gpu-compositing --no-sandbox "$@"

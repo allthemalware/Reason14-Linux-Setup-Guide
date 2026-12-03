@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SELF_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(cd "$(dirname "$SELF_PATH")" && pwd)"
+source "$SCRIPT_DIR/find-prefix.sh"
+
+PREFIX="$(find_reason_prefix)" || {
+    echo "Could not find a Reason 14 prefix. Set REASON_PREFIX=/path/to/prefix and retry." >&2
+    exit 1
+}
+
+EXE="$PREFIX/drive_c/Program Files/Propellerhead/Reason 14/Reason.exe"
+if [[ ! -f "$EXE" ]]; then
+    echo "Reason.exe not found in $PREFIX" >&2
+    exit 1
+fi
+
+export WINEPREFIX="$PREFIX"
+export WINE_RT=1
+
+exec wine "$EXE" "$@"
